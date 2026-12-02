@@ -1,0 +1,125 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2 class="logo">✓ TaskFlow</h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <button class="nav-btn active" data-filter="all">▦ Dashboard</button>
+            <button class="nav-btn" data-filter="all">☑ My Tasks</button>
+            <button class="nav-btn" data-filter="important">☆ Important</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <h3>Stay Focused ✨</h3>
+            <p>Organize your tasks and make every day productive.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div>
+                <p class="welcome">YOUR PERSONAL WORKSPACE</p>
+                <h1>Good day! 👋</h1>
+                <p class="subtitle">Let's make today productive.</p>
+            </div>
+            <button class="add-btn" id="openModal">+ Add Task</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+                <span>All your tasks</span>
+            </div>
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+                <span>Successfully finished</span>
+            </div>
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+                <span>Tasks to complete</span>
+            </div>
+            <div class="stat-card">
+                <p>Progress</p>
+                <h2 id="progress">0%</h2>
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="task-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your daily activities.</p>
+                </div>
+                <button id="clearCompleted" class="clear-btn">Clear Completed</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <input type="search" id="searchInput" placeholder="Search tasks...">
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </section>
+
+        <footer>© 2026 TaskFlow | Plan Better. Achieve More.</footer>
+    </main>
+</div>
+
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal">×</button>
+        <h2 id="modalHeading">Add New Task</h2>
+
+        <form id="taskForm">
+            <label for="taskTitle">Task Name</label>
+            <input type="text" id="taskTitle" placeholder="Enter task name" required>
+
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" placeholder="Enter description"></textarea>
+
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="taskDate">Due Date</label>
+            <input type="date" id="taskDate">
+
+            <label class="important-label">
+                <input type="checkbox" id="taskImportant">
+                Mark as Important
+            </label>
+
+            <button type="submit" class="save-btn" id="saveBtn">Save Task</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
